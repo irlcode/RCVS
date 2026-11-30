@@ -284,7 +284,6 @@ all_waves[Q61 == "Неполное среднее", Q61 := "Начальное �
 all_waves[Q64 == "Сам работал, или сам работаю, или есть среди знакомых", Q64 := "Сам работал(-ю) или есть среди знакомых"]
 
 ## Fix crime_type
-all_waves[crime_type == "Удаленное мошенничество", crime_type := "Удаленное преступление"]
 all_waves[crime_type == "Угрозы", crime_type := "Прочее"]
 
 ## Fix crime_place
@@ -407,16 +406,18 @@ all_waves[, Q61 := factor(Q61, levels = c("Начальное или непол�
 all_waves[, resp_edu := factor(resp_edu, levels = c("Полное среднее и ниже", "Среднее спец-ное/техническое или нач-ное профес-ное", "Высшее и незаконченное высшее"))]
 
 ## Fix Q47 due to filters present in 24 - deleting remote crimes for 18 & 21 in reporting
-all_waves[year %in% c(2018, 2021) & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_1 := NA_integer_]
-all_waves[year %in% c(2018, 2021) & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_2 := NA_integer_]
-all_waves[year %in% c(2018, 2021) & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_3 := NA_integer_]
-all_waves[year %in% c(2018, 2021) & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_4 := NA_integer_]
-all_waves[year %in% c(2018, 2021) & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_888 := NA_integer_]
-all_waves[year %in% c(2018, 2021) & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_999 := NA_integer_]
+all_waves[year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_1 := NA_integer_]
+all_waves[year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_2 := NA_integer_]
+all_waves[year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_3 := NA_integer_]
+all_waves[year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_4 := NA_integer_]
+all_waves[year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_5 := NA_integer_]
+all_waves[year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_6 := NA_integer_]
+all_waves[year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_888 := NA_integer_]
+all_waves[year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_999 := NA_integer_]
 
 
 ## Fix Q15 -- like Q47
-all_waves[Q15 %in% c("Светлое", "Темное", "Затрудняюсь ответить") & year %in% c(2018, 2021) & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q15 := NA_character_]
+all_waves[Q15 %in% c("Светлое", "Темное", "Затрудняюсь ответить") & year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q15 := NA_character_]
 
 ## Fix Q9-Q11 -- add filter Q8<3 for 18 & 21
 all_waves[Q8 == "Затрудняюсь ответить" & year %in% c(2018, 2021), Q9 := NA_character_]
@@ -424,7 +425,7 @@ all_waves[Q8 == "Затрудняюсь ответить" & year %in% c(2018, 20
 all_waves[Q8 == "Затрудняюсь ответить" & year %in% c(2018, 2021), Q11 := NA_character_]
 
 ## Fix Q13 -- like Q47
-all_waves[Q13 %in% c("Да", "Нет", "Затрудняюсь ответить") & year %in% c(2018, 2021) & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q13 := NA_character_]
+all_waves[Q13 %in% c("Да", "Нет", "Затрудняюсь ответить") & year %in% c(2018, 2021) & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q13 := NA_character_]
 
 # Handle infinity result
 all_waves[is.infinite(victim_damage_rub_lg), victim_damage_rub_lg := 0]

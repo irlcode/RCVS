@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite the article below."
+type: dataset
+title: "Russian Crime Victimization Survey: Pooled cross-sections and a longitudinal panel, 2018–2024"
+authors:
+  - family-names: Kuchakov
+    given-names: Ruslan
+    orcid: "https://orcid.org/0000-0001-5757-410X"
+  - family-names: Serebrennikov
+    given-names: Dmitriy
+    orcid: "https://orcid.org/0000-0002-2574-3842"
+  - family-names: Bobrikov
+    given-names: Dmitrii
+    orcid: "https://orcid.org/0009-0005-7403-3213"
+  - family-names: Knorre
+    given-names: Alex
+    orcid: "https://orcid.org/0000-0002-5079-9573"
+  - family-names: Skougarevskiy
+    given-names: Dmitriy
+    orcid: "https://orcid.org/0000-0002-4022-6210"
+doi: 10.1038/s41597-026-08598-x
+url: "https://doi.org/10.1038/s41597-026-08598-x"
+preferred-citation:
+  type: article
+  title: "Russian Crime Victimization Survey: Pooled cross-sections and a longitudinal panel, 2018–2024"
+  authors:
+    - family-names: Kuchakov
+      given-names: Ruslan
+      orcid: "https://orcid.org/0000-0001-5757-410X"
+    - family-names: Serebrennikov
+      given-names: Dmitriy
+      orcid: "https://orcid.org/0000-0002-2574-3842"
+    - family-names: Bobrikov
+      given-names: Dmitrii
+      orcid: "https://orcid.org/0009-0005-7403-3213"
+    - family-names: Knorre
+      given-names: Alex
+      orcid: "https://orcid.org/0000-0002-5079-9573"
+    - family-names: Skougarevskiy
+      given-names: Dmitriy
+      orcid: "https://orcid.org/0000-0002-4022-6210"
+  journal: "Scientific Data"
+  year: 2026
+  doi: 10.1038/s41597-026-08598-x
+  url: "https://doi.org/10.1038/s41597-026-08598-x"

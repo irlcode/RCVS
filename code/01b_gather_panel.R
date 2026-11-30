@@ -37,11 +37,6 @@ cohort24[, Q6 := fcase(
 #)]
 
 # Rename variables----
-## Fix variables where bank and criminals are mixed
-setnames(rcvs21, old = "Q47_5", new = "Q47_7")
-setnames(rcvs21, old = "Q47_6", new = "Q47_5")
-setnames(rcvs21, old = "Q47_7", new = "Q47_6")
-
 ## Fix variables where loan and income are mixed
 setnames(cohort24, old = "Q571", new = "Q_loan")
 setnames(cohort24, old = "Q570", new = "Q571")
@@ -333,14 +328,18 @@ panel[, Q61 := factor(Q61, levels = c("Начальное или неполно�
 panel[, resp_edu := factor(resp_edu, levels = c("Полное среднее и ниже", "Среднее спец-ное/техническое или нач-ное профес-ное", "Высшее и незаконченное высшее"))]
 
 ## Q47 fix some problems
-panel[year == 2021 & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_1 := NA_integer_]
-panel[year == 2021 & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_2 := NA_integer_]
-panel[year == 2021 & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_3 := NA_integer_]
-panel[year == 2021 & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_4 := NA_integer_]
-panel[year == 2021 & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_5 := NA_integer_]
-panel[year == 2021 & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_6 := NA_integer_]
-panel[year == 2021 & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_888 := NA_integer_]
-panel[year == 2021 & crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление"), Q47_999 := NA_integer_]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_1 := NA_integer_]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_2 := NA_integer_]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_3 := NA_integer_]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_4 := NA_integer_]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_5 := NA_integer_]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_6 := NA_integer_]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_888 := NA_integer_]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q47_999 := NA_integer_]
+
+## Fix Q15, Q13 -- like Q47
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q15 := NA]
+panel[year == 2021 & crime_type %in% c("Киберпреступление", "Покушение на киберпреступление"), Q13 := NA]
 
 # Handle infinity result
 panel[is.infinite(victim_damage_rub_lg), victim_damage_rub_lg := 0]

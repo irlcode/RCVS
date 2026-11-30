@@ -28,9 +28,9 @@ lapply(c("results"),
 
 # Write way to load files 
 # Cross-sections
-rcvs24 <- as.data.table(readRDS("data/rcvs_rdd_2024_2026-03-14.Rds"))
-rcvs21 <- as.data.table(readRDS("data/rcvs_2021_dataset_2026-03-14.Rds"))
-rcvs18 <- as.data.table(readRDS("data/rcvs_2018_dataset_2026-03-14.Rds"))
+rcvs24 <- as.data.table(readRDS("data/rcvs_rdd_2024_2026-08-11.Rds"))
+rcvs21 <- as.data.table(readRDS("data/rcvs_2021_dataset_2026-08-11.Rds"))
+rcvs18 <- as.data.table(readRDS("data/rcvs_2018_dataset_2026-08-11.Rds"))
 # Panel
 cohort24 <- as.data.table(readRDS("data/rcvs_panel_2024_2026-03-14.Rds"))
 

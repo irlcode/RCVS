@@ -178,7 +178,7 @@ rdd21[, contact_weight := contact_weight/sum(contact_weight)*.N]
 
 # Attach weights----
 ## Poststratification
-load("data/auxdata/computed_raking_weights_17apr25.rdata")
+load("data/auxdata/computed_raking_weights_11aug26.rdata")
 rdd21[computed_raking_weights, "raking_weight" := weights, on = .(id)]
 rm(computed_raking_weights); gc()
 

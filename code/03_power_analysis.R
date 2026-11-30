@@ -28,19 +28,18 @@ compute_sampling_error <- function(sample_size, prevalence, se, sp) {
 
 # Test parameters
 victimization_prevalence <- 0.23 # Close to mean(rcvs_2021$resp_is_crime_victim)
-type1_error <- 0.5 # close to rcvs_2021[!is.na(crime_type), mean(crime_type %in% c("Удаленное преступление", "Покушение на удаленное преступление")) ]
+type1_error <- 0.5 # close to rcvs_2021[!is.na(crime_type), mean(crime_type %in% c("Киберпреступление", "Покушение на киберпреступление")) ]
 type2_error <- 0.05 # assumed false negatives
+
+# 2018 — 1.41
+message(paste0("Margin of error (95%) of victimization prevalence, adjusted for misclassification, 2018: ", round(compute_sampling_error(sample_size = 16818, prevalence = victimization_prevalence, se = type1_error, sp = (1 - type2_error))*100,2)))
+# 2021 — 1.53
+message(paste0("Margin of error (95%) of victimization prevalence, adjusted for misclassification, 2021: ", round(compute_sampling_error(sample_size = 14431, prevalence = victimization_prevalence, se = type1_error, sp = (1 - type2_error))*100,2)))
 
 # 2024
 # Panel — 3.12
 round(compute_sampling_error(sample_size = 3456, prevalence = victimization_prevalence, se = type1_error, sp = (1 - type2_error))*100,2)
-# Cross-section — 1.72
-round(compute_sampling_error(sample_size = 11323, prevalence = victimization_prevalence, se = type1_error, sp = (1 - type2_error))*100,2)
 # Pooled — 1.51
 round(compute_sampling_error(sample_size = 11323+3456, prevalence = victimization_prevalence, se = type1_error, sp = (1 - type2_error))*100,2)
-
-# 2018 — 1.41
-round(compute_sampling_error(sample_size = 16818, prevalence = victimization_prevalence, se = type1_error, sp = (1 - type2_error))*100,2)
-# 2021 — 1.53
-round(compute_sampling_error(sample_size = 14431, prevalence = victimization_prevalence, se = type1_error, sp = (1 - type2_error))*100,2)
-
+# Cross-section — 1.72
+message(paste0("Margin of error (95%) of victimization prevalence, adjusted for misclassification, 2024 cross-section sample: ", round(compute_sampling_error(sample_size = 11323, prevalence = victimization_prevalence, se = type1_error, sp = (1 - type2_error))*100,2)))

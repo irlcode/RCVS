@@ -53,3 +53,14 @@ kable(qof_changes, align = "l") %>%
   kable_styling(font_size = 10, full_width = F) %>%
   column_spec(1, bold = T)
 ```
+
+
+## Harmonization notes on Q13, Q15 and Q47
+
+**Q13, Q15, Q47 — filter change.** In 2024, these questions were not asked of victims of remote crimes (committed by phone or via the internet), whereas in 2018 and 2021 they were asked of all victims. To ensure comparability across waves, in the pooled data and the panel the answers of victims of cybercrime and attempted cybercrime (`crime_type` = 'Cybercrime' or 'Attempt of cybercrime') in 2018 and 2021 are set to missing (NA). The full answers are retained in the wave-specific files on Harvard Dataverse.
+
+**Q47_5 'Bank' and Q47_6 'Gangsters, criminal authorities' — differences in answer options.** In 2018, these options were not part of the questionnaire (NA); mentions of gangsters in the open-ended 'Someone else' answers were recoded into Q47_4 'Private parties'. In 2021, the 'Gangsters' option was in the questionnaire (not read out), while the 'Bank' option was derived from open-ended 'Someone else' answers and therefore reflects spontaneous mentions only. In 2024, 'Bank' is a read-out option and 'Gangsters' is not read out. In the original 2021 and 2024 files, codes 5 and 6 of these options are in reverse order; in the pooled data and the panel they follow the 2024 coding. The levels of help-seeking from banks in 2021 and 2024 are not directly comparable.
+
+**Q47_999 'Difficult to say', 2021.** During the recoding of the 2021 wave, some open-ended 'Someone else' answers (public authorities, mobile operators, housing management companies, etc.) were assigned to this category: 31 of the 38 answers in this category in the pooled data.
+
+**Q47_998 'Someone else'.** This option exists only in the 2024 questionnaire and is not included in the pooled data. In 2018 and 2021, open-ended answers in this category were recoded into the listed options. For 72 respondents in 2018 and 11 respondents in 2024, all Q47 options in the pooled data equal 0: they named only organizations not on the list (in 2018, including banks).
