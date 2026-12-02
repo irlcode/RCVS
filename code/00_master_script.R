@@ -1,9 +1,6 @@
 ### Packages
 # List required packages
-packages <- c("data.table","tidyverse","this.path",
-              "haven", "kableExtra", "openxlsx",
-              "rmarkdown", "stringi", "stringr", "Hmisc",
-              "ggrepel", "gridExtra", "fastDummies")
+packages <- c("data.table","tidyverse","this.path", "haven", "kableExtra", "openxlsx", "rmarkdown", "stringi", "stringr", "Hmisc", "ggrepel", "gridExtra", "fastDummies")
 
 # Install missing packages
 installed <- packages %in% rownames(installed.packages())
@@ -13,6 +10,16 @@ if (any(!installed)) {
 
 # Load all packages
 invisible(lapply(packages, library, character.only = TRUE))
+
+# Pandoc (needed only to render the HTML codebooks)
+# RStudio ships its own pandoc; in the base R GUI or Rscript a local copy is installed once via the 'pandoc' package
+if (!rmarkdown::pandoc_available("2.8")) {
+  if (!requireNamespace("pandoc", quietly = TRUE)) install.packages("pandoc", repos = "https://cran.rstudio.com/")
+  tryCatch({
+    pandoc::pandoc_install()                            # downloads the latest release once; skipped if already installed
+    pandoc::pandoc_activate("latest", rmarkdown = TRUE) # makes rmarkdown::render() use it
+  }, error = function(e) message("Could not install pandoc: ", conditionMessage(e)))
+}
 
 ### Working dir
 current_dir <- this.dir()

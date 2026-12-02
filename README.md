@@ -51,6 +51,8 @@ See data descriptor: [https://doi.org/10.1038/s41597-026-08598-x](https://www.na
 
 The replication package recreates a harmonized pooled dataset that combines 2018-2024. It saves the resulting dataset in various formats and accompanying codebooks in `/results` folder. It also recreates figures used in the paper and saves them into `/figures` folder.
 
+Rendering the HTML codebooks requires pandoc ≥ 2.8. It is bundled with RStudio; when the code is run from the base R GUI or `Rscript`, the master script installs a local copy via the R package [`pandoc`](https://cran.r-project.org/package=pandoc) (an internet connection is required on the first run).
+
 ### Quick start
 
 This will download the archive of this repository, unzip it into the folder `rcvs-main`, and replicate the code.
