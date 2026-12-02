@@ -2,6 +2,8 @@
 [![](https://img.shields.io/badge/rcvs.enforce.spb.ru-FF8C00)](https://rcvs.enforce.spb.ru) &nbsp;&nbsp;&nbsp; 
 [![Paper-publication](https://img.shields.io/badge/Scientific-Data-darkred)](https://www.nature.com/articles/s41597-026-08598-x) &nbsp;&nbsp;&nbsp; [![](https://img.shields.io/badge/10.2139/ssrn.6418058-blue?logo=ssrn)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6418058) &nbsp;&nbsp;&nbsp; [![Dataverse](https://img.shields.io/badge/Dataverse-10.7910/DVN/ISMDV5-firebrick)](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/ISMDV5) &nbsp;&nbsp;&nbsp; ![R](https://img.shields.io/badge/R-4.0+-blue) &nbsp;&nbsp;&nbsp; [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) 
 
+[Русская версия](README.ru.md)
+
 This replication package accompanies [the paper](https://doi.org/10.1038/s41597-026-08598-x). It documents steps to prepare a pooled dataset, and produces figures in the paper about RCVS.
 
 The Russian Crime Victimization Survey (RCVS): harmonized pooled data from three nationally representative cross-sections (2018, 2021, 2024) and a longitudinal component (2021–2024). The RCVS is the only repeated nationwide victimization survey in Russia.
@@ -21,7 +23,7 @@ The Russian Crime Victimization Survey (RCVS): harmonized pooled data from three
 ### Questionnaire and Screening Logic
 
 <div align="center" width="60%">
-    <img src="figures/rcvs_flow.png" alt="Pipeline" />
+    <img src="figures/rcvs_flow.png" alt="Questionnaire and screening logic" />
 </div>
 <br>
 
@@ -62,7 +64,7 @@ source("rcvs-main/code/00_master_script.R")
 ### Manual
 
 1.  Download the repository: scroll up, find and click green button `<>Code` -\> `Download ZIP`. Download and unzip.
-2.  Run `00_master_file.R` within `/code` folder.
+2.  Run `00_master_script.R` within `/code` folder.
 
 It will sequentially execute scripts to preprocess and merge datasets, and then reproduce the figures from the outputted dataset.
 
@@ -70,9 +72,9 @@ It will sequentially execute scripts to preprocess and merge datasets, and then 
 
 Several scripts used for preparing survey weights and raking are not fully reproducible due to data limitations. We publish them in the folder `04_non_reproducible`. Scripts for processing official Rosstat data used for bias estimation and weighting.
 
-— Demographics: `04a_extract_age_region_distributions.r` and `04b_extract_educ_distribution.R` extract population moments from Rosstat [yearbooks](https://rosstat.gov.ru/compendium/document/13284) and the [2020 Census](https://rosstat.gov.ru/vpn/2020/Tom3_Obrazovanie) to compute post-stratification weights.
+— Demographics: `04a_extract_age_rural_region_distributions.r` and `04b_extract_educ_distribution.R` extract population moments from Rosstat [yearbooks](https://rosstat.gov.ru/compendium/document/13284) and the [2020 Census](https://rosstat.gov.ru/vpn/2020/Tom3_Obrazovanie) to compute post-stratification weights.
 
-— CMLC (KOUZH): `04c_prepare_kouzh_data.r processes` the [Comprehensive Monitoring of Living Conditions (2018–2024)](https://rosstat.gov.ru/itog_inspect). Due to the prohibitive size of raw files, we provide the processed outputs in `data/auxdata/`.
+— CMLC (KOUZH): `04c_prepare_kouzh_data.r` processes the [Comprehensive Monitoring of Living Conditions (2018–2024)](https://rosstat.gov.ru/itog_inspect). Due to the prohibitive size of raw files, we provide the processed outputs in `data/auxdata/`.
 
 — Panel Attrition: `04e_define...` and `04f_compute...` handle attrition corrections between 2021 and 2024. Contact propensity estimation requires survey paradata (call attempts), which are currently non-public.
 
@@ -149,10 +151,10 @@ The re-victimization rate for 2021–2024 is 31.8%: this is the share of 2021 vi
 │   │   ├── region_rural_yearly.csv
 │   │   ├── region_sex_age_rural_yearly_population_2018_2024.csv
 │   │   └── region_sex_age_yearly_population_2018_2024.csv
-│   ├── rcvs_2018_dataset_2026-03-14.Rds
-│   ├── rcvs_2021_dataset_2026-03-14.Rds
+│   ├── rcvs_2018_dataset_2026-08-11.Rds
+│   ├── rcvs_2021_dataset_2026-08-11.Rds
 │   ├── rcvs_panel_2024_2026-03-14.Rds
-│   ├── rcvs_rdd_2024_2026-03-14.Rds
+│   ├── rcvs_rdd_2024_2026-08-11.Rds
 │   └── supplementary_data
 │       ├── all_var_names_fixed.csv
 │       ├── codebook_all_waves_eng.csv
@@ -175,11 +177,20 @@ The re-victimization rate for 2021–2024 is 31.8%: this is the share of 2021 vi
 │   ├── prevalence_plot.png
 │   ├── rbc_logo_upscaled.png
 │   ├── rcvs_flow.png
+│   ├── revictimization_transitions_full.png
 │   ├── revictimization_transitions_short.png
 │   ├── summary_table.png
-│   └── tochno_st_logo.png
+│   ├── tochno_st_logo.png
+│   └── ru
+│       ├── age_plot_ru.png
+│       ├── crimetype_plot_ru.png
+│       ├── prevalence_plot_ru.png
+│       ├── rcvs_flow_rus.png
+│       └── revictimization_transitions_short_ru.png
+├── CITATION.cff
 ├── LICENCE
 ├── README.md
+├── README.ru.md
 └── results
 ```
 
