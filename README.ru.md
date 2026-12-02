@@ -60,7 +60,7 @@
 ``` r
 download.file(url = "https://github.com/irlcode/RCVS/archive/master.zip", destfile = "rcvs.zip")
 unzip(zipfile = "rcvs.zip")
-source("rcvs-main/code/00_master_script.R")
+source("RCVS-main/code/00_master_script.R")
 ```
 
 ### Вручную

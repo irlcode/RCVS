@@ -60,7 +60,7 @@ This will download the archive of this repository, unzip it into the folder `rcv
 ``` r
 download.file(url = "https://github.com/irlcode/RCVS/archive/master.zip", destfile = "rcvs.zip")
 unzip(zipfile = "rcvs.zip")
-source("rcvs-main/code/00_master_script.R")
+source("RCVS-main/code/00_master_script.R")
 ```
 
 ### Manual
