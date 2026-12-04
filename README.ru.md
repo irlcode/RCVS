@@ -196,11 +196,12 @@ source("RCVS-main/code/00_master_script.R")
 └── results
 ```
 
-## Планы
+## Планы и известные недостатки
 
 -   [ ] Расчёт весов для объединения кросс-секционной выборки 2024 г. и панельной выборки ([Watson, 2014](https://ojs.ub.uni-konstanz.de/srm/article/view/5818), [Watson, Lynn, 2021](https://onlinelibrary.wiley.com/doi/abs/10.1002/9781119376965.ch1)).
 -   [ ] Расчёт отдельных постстратификационных весов для каждой кросс-секционной волны вместо единого подхода.
 -   [ ] Совершенствование усечения весов и отказ от подходов, основанных на фиксированных правилах ([Cole, Herman, 2008](https://academic.oup.com/aje/article-abstract/168/6/656/88658?redirectedFrom=fulltext), [Battaglia et al. 2009](https://www.surveypractice.org/article/2953-practical-considerations-in-raking-survey-data), [Chen et al., 2017](https://projecteuclid.org/journals/statistical-science/volume-32/issue-2/Approaches-to-Improving-Survey-Weighted-Estimates/10.1214/17-STS609.full)). 
+-   [ ] Объяснить расхождение с результатами Российского социального исследования ([РСИ](https://www.russiansocialsurvey.ru); [Андреенкова, Андреенков, 2026](https://www.socis.isras.ru/en/article/11144)) (https://github.com/irlcode/RCVS/issues/1)
 
 ## Лицензия
 

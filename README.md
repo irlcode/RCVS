@@ -196,11 +196,12 @@ The re-victimization rate for 2021–2024 is 31.8%: this is the share of 2021 vi
 └── results
 ```
 
-## ToDo
+## ToDo and Known Deficiencies
 
 -   [ ] Computing weights for combining the 2024 refreshment (cross-sectional) and panel samples ([Watson, 2014](https://ojs.ub.uni-konstanz.de/srm/article/view/5818), [Watson, Lynn, 2021](https://onlinelibrary.wiley.com/doi/abs/10.1002/9781119376965.ch1)).
 -   [ ] Calculating wave-specific post-stratification weights for each cross-sectional sample instead of a unified approach.
 -   [ ] Improving weight trimming and moving beyond rule-based approaches ([Cole, Herman, 2008](https://academic.oup.com/aje/article-abstract/168/6/656/88658?redirectedFrom=fulltext), [Battaglia et al. 2009](https://www.surveypractice.org/article/2953-practical-considerations-in-raking-survey-data), [Chen et al., 2017](https://projecteuclid.org/journals/statistical-science/volume-32/issue-2/Approaches-to-Improving-Survey-Weighted-Estimates/10.1214/17-STS609.full)). 
+-   [ ] Explain the divergence from the Russian Social Survey ([RSS](https://www.russiansocialsurvey.ru); [Andreenkova, Andreenkov, 2026](https://www.socis.isras.ru/en/article/11144)) (https://github.com/irlcode/RCVS/issues/1)
 
 ## Licence
 
