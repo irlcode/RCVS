@@ -1,4 +1,4 @@
-# Всероссийский опрос жертв преступлений (RCVS)
+# Всероссийский опрос жертв преступлений (ВОЖП)
 [![](https://img.shields.io/badge/rcvs.enforce.spb.ru-FF8C00)](https://rcvs.enforce.spb.ru) &nbsp;&nbsp;&nbsp; 
 [![Paper-publication](https://img.shields.io/badge/Scientific-Data-darkred)](https://www.nature.com/articles/s41597-026-08598-x) &nbsp;&nbsp;&nbsp; [![](https://img.shields.io/badge/10.2139/ssrn.6418058-blue?logo=ssrn)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6418058) &nbsp;&nbsp;&nbsp; [![Dataverse](https://img.shields.io/badge/Dataverse-10.7910/DVN/ISMDV5-firebrick)](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/ISMDV5) &nbsp;&nbsp;&nbsp; ![R](https://img.shields.io/badge/R-4.0+-blue) &nbsp;&nbsp;&nbsp; [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) 
 
@@ -6,7 +6,7 @@
 
 Этот пакет для воспроизведения результатов сопровождает [статью](https://doi.org/10.1038/s41597-026-08598-x). Он описывает шаги подготовки объединённого массива данных и воспроизводит рисунки из статьи о RCVS.
 
-Всероссийский опрос жертв преступлений (Russian Crime Victimization Survey, RCVS) — гармонизированные объединённые данные трёх общенациональных репрезентативных кросс-секционных волн (2018, 2021, 2024) и лонгитюдного компонента (2021–2024). RCVS — единственный регулярный общероссийский виктимизационный опрос.
+Всероссийский опрос жертв преступлений (Russian Crime Victimization Survey, RCVS) — гармонизированные объединённые данные трёх общенациональных репрезентативных кросс-секционных волн (2018, 2021, 2024) и лонгитюдного компонента (2021–2024). ВОЖП — единственный регулярный общероссийский виктимизационный опрос.
 
 — Опрос проводится раз в три года и репрезентативен на общенациональном уровне.
 
