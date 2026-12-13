@@ -1,11 +1,6 @@
 library(data.table)
-library(autumn) # Guid: https://www.youtube.com/watch?v=qeGltVhozNI
+library(autumn) # Guide: https://www.youtube.com/watch?v=qeGltVhozNI
 library(openxlsx)
-library(stringi)
-library(stringr)
-library(stringdist)
-library(fixest)
-library(ggplot2)
 library(Amelia)
 library(Hmisc)
 
@@ -16,7 +11,6 @@ set.seed(666)
 ## Rosstat: fd-age-sex----
 # Load the region-agegroup-sex population
 # (https://rosstat.gov.ru/compendium/document/13284)
-#region_sex_age_rural_yearly <- fread("data/auxdata/region_sex_age_rural_yearly_population_2018_2024.csv")
 region_sex_age_rural_yearly <- fread("data/auxdata/region_sex_age_rural_yearly_population_2018_2024.csv")
 
 # Add federal district identifiers
@@ -190,7 +184,7 @@ rcvs[Q2003 == "нет данных", rural := NA_character_]
 rcvs[, .N, by = .(year, rural)] # 890 (2018) + 590 (2024)
 rcvs[, Q2003 := NULL]
 
-# Collapse tow youngest categories into one
+# Collapse two youngest categories into one
 rcvs[agegroup == "18-24", agegroup := "18-34"]
 rcvs[agegroup == "25-34", agegroup := "18-34"]
 
@@ -252,7 +246,7 @@ rcvs[!is.na(resp_edu) & !is.na(federal_district), weighting_var_higheducation :=
 rcvs[!is.na(region), region := paste(region, year, sep = "_")]
 
 # Create target distribution
-# (...target_map = c("variable" = 1, "level" = 2, "proportion" = 3))
+# (columns: year, variable, level, proportion -> target_map = c("variable" = 2, "level" = 3, "proportion" = 4))
 ## Prepare federal district-sex-age group weighting---- 
 target_distribution_federal_district_population_sex_agegroup_yearly <- copy(federal_district_population_sex_agegroup_yearly)
 target_distribution_federal_district_population_sex_agegroup_yearly[, variable := "weighting_var_federal"]
@@ -305,7 +299,22 @@ all_combinations <- list(c("region", "weighting_var_federal"),
 
 # Weighting original data----
 # Store function for pooled sd
-compute_sd_polled <- function(x, w) { sqrt( ((var(x, na.rm = T)*(length(na.omit(x))-1)) + (wtd.var(x, weights = w, na.rm = T)*(length(na.omit(x))-1))) / (length(na.omit(x))*2-2) ) }
+# (Cochrane's guide https://onlinelibrary.wiley.com/doi/10.1002/cesm.12047)
+# Pooled SD of unweighted and weighted distributions (Austin, 2009); NA-safe and scale-free
+compute_sd_pooled <- function(x, w) {
+  
+  ok <- !is.na(x) & !is.na(w)
+  # normwt = TRUE — https://search.r-project.org/CRAN/refmans/Hmisc/html/wtd.stats.html
+  sqrt((var(x[ok]) + wtd.var(x[ok], weights = w[ok], normwt = TRUE)) / 2)
+  
+}
+# Standardized mean difference: unweighted vs weighted mean
+compute_smd <- function(x, w) {
+  
+  ok <- !is.na(x) & !is.na(w)
+  (mean(x[ok]) - weighted.mean(x[ok], w = w[ok])) / compute_sd_pooled(x, w)
+  
+}
 # Store DT frame before run loop for computed metrics
 performance <- data.table()
 for(type in all_combinations) {
@@ -327,7 +336,8 @@ for(type in all_combinations) {
   deff <- raking_results[, .(deff_kish = design_effect(weights)), keyby = .(year)]
   
   # Compute standardized mean differences
-  computed_smd <- raking_results[, sapply(.SD, function(x) { list(smd = (mean(x, na.rm = T) - weighted.mean(x, w = weights, na.rm = T)) / compute_sd_polled(x, w = weights)) }), .SDcols = c("male", "resp_edu", "victim"), by = year][,-"year"]
+  computed_smd <- raking_results[, lapply(.SD, compute_smd, w = weights), .SDcols = c("male", "resp_edu", "victim"), by = year][, -"year"]
+  setnames(computed_smd, paste0(names(computed_smd), ".smd"))
   
   # Check changes
   male <- raking_results[, .(male = mean(male), wmale = weighted.mean(male, w = weights)), keyby = .(year)][, -"year"]
@@ -416,7 +426,8 @@ for(type in all_combinations) {
   deff <- raking_imputed_results[, .(deff_kish = design_effect(weights)), keyby = .(year)]
   
   # Compute standardized mean differences
-  computed_smd <- raking_imputed_results[, sapply(.SD, function(x) { list(smd = (mean(x, na.rm = T) - weighted.mean(x, w = weights, na.rm = T)) / compute_sd_polled(x, w = weights)) }), .SDcols = c("male", "resp_edu", "victim", "rural"), by = year][,-"year"]
+  computed_smd <- raking_imputed_results[, lapply(.SD, compute_smd, w = weights), .SDcols = c("male", "resp_edu", "victim", "rural"), by = year][, -"year"]
+  setnames(computed_smd, paste0(names(computed_smd), ".smd"))
   
   # Check changes
   male <- raking_imputed_results[, .(male = mean(male), wmale = weighted.mean(male, w = weights)), keyby = .(year)][, -"year"]

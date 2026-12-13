@@ -224,10 +224,28 @@ deff <- rcvs_panel[, .(deff_crosssection = design_effect(crosssection2021_weight
                         deff_attrition = design_effect(attrition_weight),
                         deff_final = design_effect(final_weight)), keyby = .(year)]
 
-# Store function for pooled sd
+# Standardized mean differences----
 # (Cochrane's guide https://onlinelibrary.wiley.com/doi/10.1002/cesm.12047)
-compute_sd_polled <- function(x, w) { sqrt( ((var(x, na.rm = T)*(length(na.omit(x))-1)) + (wtd.var(x, weights = w, na.rm = T)*(length(na.omit(x))-1))) / (length(na.omit(x))*2-2) ) }
-computed_smd <- rcvs_panel[, sapply(.SD, function(x) { list(smd = (mean(x) - weighted.mean(x, w = final_weight)) / compute_sd_polled(x, w = final_weight)) }), .SDcols = c("male", "educ", "victim"), by = year][,-"year"]
+# Pooled SD of unweighted and weighted distributions (Austin, 2009); NA-safe and scale-free
+compute_sd_pooled <- function(x, w) {
+  
+  ok <- !is.na(x) & !is.na(w)
+  # normwt = TRUE — https://search.r-project.org/CRAN/refmans/Hmisc/html/wtd.stats.html
+  sqrt((var(x[ok]) + wtd.var(x[ok], weights = w[ok], normwt = TRUE)) / 2)
+  
+}
+
+# Standardized mean difference: unweighted vs weighted mean
+compute_smd <- function(x, w) {
+  
+  ok <- !is.na(x) & !is.na(w)
+  (mean(x[ok]) - weighted.mean(x[ok], w = w[ok])) / compute_sd_pooled(x, w)
+  
+}
+
+computed_smd <- rcvs_panel[, lapply(.SD, compute_smd, w = final_weight), .SDcols = c("male", "educ", "victim"), by = year][, -"year"]
+# Keep the ".smd" suffix so names do not clash with the mean columns below
+setnames(computed_smd, paste0(names(computed_smd), ".smd"))
 
 # Reasonable variables checking
 male <- rcvs_panel[, .(male = mean(male), wmale = weighted.mean(male, w = final_weight)), keyby = .(year)][, -"year"]

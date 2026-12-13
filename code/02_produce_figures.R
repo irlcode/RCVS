@@ -2,8 +2,14 @@ message("9. Producing figures...")
 # This script generates Figure 2 (Сonstruct validity), Figure 3 (Victimization Level) and Figure 4 (Crime Type),
 # which present key findings from the RCVS data descriptor preprint.
 
-# Weighted means (Kish's approach)
-weighted.se <- function(x, w) { sqrt( (wtd.var(x, na.rm = T, weights = w)) / ((sum(w)^2) / sum(w^2)) ) }
+# Standard error of a weighted mean (Kish's effective sample size); NA-safe
+weighted.se <- function(x, w) {
+  
+  ok <- !is.na(x) & !is.na(w)
+  x <- x[ok]; w <- w[ok]
+  sqrt(wtd.var(x, weights = w) / (sum(w)^2 / sum(w^2)))
+  
+}
 
 # Data preparation----
 # Load RCVS RDD 2018-2024
